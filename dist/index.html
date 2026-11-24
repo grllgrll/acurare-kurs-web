@@ -47,8 +47,73 @@
 <section id="egitmenler" class="shell faculty section"><span class="rule"></span><h2>Kurs ekibi</h2>
 <div class="faculty-grid"><figure class="faculty-card"><div class="portrait"><img loading="lazy" width="560" height="700" src="assets/yasemin-alanay.webp" alt="Yasemin Alanay"></div><figcaption><h3>Yasemin Alanay</h3><p>Genel koordinatör</p></figcaption></figure><figure class="faculty-card"><div class="portrait"><img loading="lazy" width="560" height="700" src="assets/ozkan-ozdemir.webp" alt="Özkan Özdemir"></div><figcaption><h3>Özkan Özdemir</h3><p>Bilimsel koordinatör ve eğitmen</p></figcaption></figure><figure class="faculty-card"><div class="portrait"><img loading="lazy" width="560" height="700" src="assets/ozlem-akgun-dogan.webp" alt="Özlem Akgün Doğan"></div><figcaption><h3>Özlem Akgün Doğan</h3><p>Eğitmen</p></figcaption></figure><figure class="faculty-card"><div class="portrait"><img loading="lazy" width="560" height="700" src="assets/ozden-hatirnaz-ng.webp" alt="Özden Hatırnaz Ng"></div><figcaption><h3>Özden Hatırnaz Ng</h3><p>Eğitmen · Somatik varyantlar</p></figcaption></figure></div>
 <div class="team-rows"><div><h3>Eğitmenler</h3><p>Eylül Aydın, Gizem Önder, Alper Akkuş, Karen Telciyan</p></div><div><h3>Düzenleme ekibi</h3><p>Viida Halvaei, Sevan Gürün, Alper Akkuş</p></div></div></section>
-<section id="kayit" class="registration section"><div class="shell reg-layout"><div class="reg-title"><span class="rule"></span><h2>Kayıt ve iletişim</h2><p>Kurs 26–28 Mart 2027’de Acıbadem Mehmet Ali Aydınlar Üniversitesi Kerem Aydınlar Kampüsü’nde, Türkçe ve yüz yüze düzenlenecektir.</p></div>
-<div class="fee"><p class="fee-label">Katılım ücreti</p><p class="fee-amount">25.000 TL <span>KDV dâhil</span></p><div id="fee-extra"></div><a class="btn btn-primary" href="mailto:acurare@acibadem.edu.tr?subject=26%E2%80%9328%20Mart%202027%20%7C%20Varyant%20analizi%20kursu%20kay%C4%B1t%20bilgisi&amp;body=Merhaba%2C%0A%0A26%E2%80%9328%20Mart%202027%20tarihlerindeki%20Yapay%20Zek%C3%A2%20%C3%87a%C4%9F%C4%B1nda%20Germline%20Varyant%20Analizi%20kursuna%20kay%C4%B1t%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.%0A%0AAd%20Soyad%3A%0AKurum%3A%0A%0ATe%C5%9Fekk%C3%BCrler."><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Kayıt için e-posta yazın</a><div class="contact-lines"><a href="mailto:acurare@acibadem.edu.tr">acurare@acibadem.edu.tr</a><a href="tel:+902162503658">+90 (216) 250 36 58</a></div></div>
-</div></section>
+<section id="kayit" class="registration section" aria-labelledby="kayit-baslik">
+  <div class="shell reg-layout">
+    <div class="reg-title">
+      <span class="rule"></span>
+      <h2 id="kayit-baslik">Kayıt ve iletişim</h2>
+      <p>Kurs 26-28 Mart 2027’de Acıbadem Mehmet Ali Aydınlar Üniversitesi Kerem Aydınlar Kampüsü’nde, Türkçe ve yüz yüze düzenlenecektir.</p>
+      <div class="registration-price">
+        <p class="fee-label">Katılım ücreti</p>
+        <p class="fee-amount">25.000 TL <span>KDV dahil</span></p>
+      </div>
+      <aside class="payment-notice" aria-labelledby="kurumsal-duyuru">
+        <h3 id="kurumsal-duyuru">Kurumsal ödeme duyurusu</h3>
+        <p id="kurumsal-kosul"><strong>Ödemeyi, faturanın düzenleneceği firma yapmalıdır.</strong> Havale veya EFT dekontunda gönderen olarak bu firma görünmelidir. iyzico üzerinden yapılan ödeme de aynı firmaya ait olmalıdır. Kişisel hesaptan veya kişisel kartla yapılan ödemeler kurumsal ödeme olarak kabul edilmez.</p>
+      </aside>
+      <div class="contact-lines"><a href="mailto:acurare@acibadem.edu.tr">acurare@acibadem.edu.tr</a><a href="tel:+902162503658">+90 (216) 250 36 58</a></div>
+    </div>
+    <div class="billing-card">
+      <h3>Fatura bilgileri</h3>
+      <p class="billing-intro">Ödeme türünü seçip ilgili alanları doldurun. Kayıt başvurunuzu ACURARE’ye e-posta ile gönderebilirsiniz.</p>
+      <form id="billing-form" hidden autocomplete="off">
+        <fieldset class="billing-choice">
+          <legend>Ödeme türü</legend>
+          <div class="billing-options">
+            <label><input type="radio" name="paymentType" value="individual" checked> Bireysel ödeme</label>
+            <label><input type="radio" name="paymentType" value="corporate" aria-describedby="kurumsal-kosul"> Kurumsal ödeme</label>
+          </div>
+        </fieldset>
+        <fieldset id="individual-fields" class="billing-fields" data-payment="individual">
+          <legend class="sr-only">Bireysel fatura bilgileri</legend>
+          <label for="payer-name">Ad soyad</label>
+          <input id="payer-name" name="fullName" type="text" required maxlength="160" autocomplete="name">
+          <label for="payer-tckn">T.C. kimlik numarası</label>
+          <input id="payer-tckn" name="tcNumber" type="text" inputmode="numeric" pattern="[1-9][0-9]{10}" required maxlength="11" aria-describedby="tckn-hint">
+          <small id="tckn-hint">11 haneli T.C. kimlik numaranızı girin.</small>
+          <label for="payer-address">Fatura adresi</label>
+          <textarea id="payer-address" name="individualAddress" rows="3" required maxlength="1200"></textarea>
+        </fieldset>
+        <fieldset id="corporate-fields" class="billing-fields" data-payment="corporate" hidden disabled>
+          <legend class="sr-only">Kurumsal fatura bilgileri</legend>
+          <label for="company-name">Firma adı (ticari unvan)</label>
+          <input id="company-name" name="companyName" type="text" required maxlength="240" autocomplete="organization">
+          <label for="tax-office">Vergi dairesi</label>
+          <input id="tax-office" name="taxOffice" type="text" required maxlength="160">
+          <label for="tax-number">Vergi numarası</label>
+          <input id="tax-number" name="taxNumber" type="text" inputmode="numeric" pattern="[0-9]{10}" required maxlength="10" aria-describedby="vkn-hint">
+          <small id="vkn-hint">Firmanın 10 haneli vergi kimlik numarasını girin.</small>
+          <label for="company-address">Firma fatura adresi</label>
+          <textarea id="company-address" name="corporateAddress" rows="3" required maxlength="1200"></textarea>
+        </fieldset>
+        <p class="billing-instruction">Düğmeye bastığınızda fatura bilgileri panoya kopyalanır. Bilgileri açılan e-postaya yapıştırıp gönderin.</p>
+        <button type="submit" class="btn btn-primary billing-submit">Bilgileri kopyala ve e-postayı aç</button>
+        <p id="billing-status" class="billing-status" role="status"></p>
+        <div id="billing-retry" hidden>
+          <div id="manual-copy" hidden>
+            <label for="billing-text">Kopyalanacak fatura bilgileri</label>
+            <textarea id="billing-text" readonly rows="6"></textarea>
+          </div>
+          <a id="billing-mail" href="mailto:acurare@acibadem.edu.tr?subject=ACURARE%20Varyant%20Analizi%20Kursu%20-%20Kay%C4%B1t%20ba%C5%9Fvurusu">Kayıt e-postasını aç</a>
+        </div>
+      </form>
+      <div id="billing-basic">
+        <p><strong>Bireysel ödeme</strong> için ad soyad, T.C. kimlik numarası ve fatura adresi gerekir.</p>
+        <p><strong>Kurumsal ödeme</strong> için firma adı, vergi dairesi, vergi numarası ve firma fatura adresi gerekir.</p>
+        <a href="mailto:acurare@acibadem.edu.tr?subject=ACURARE%20Varyant%20Analizi%20Kursu%20-%20Kay%C4%B1t%20ba%C5%9Fvurusu">Kayıt için e-posta yazın</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main><footer><div class="shell footer-inner"><div><p class="org-type">Düzenleyen</p><p class="org-name">ACURARE</p><p class="org-full">Acıbadem Mehmet Ali Aydınlar Üniversitesi<br>Nadir Hastalıklar ve Yetim İlaçlar Uygulama ve Araştırma Merkezi</p><a class="footer-link" href="https://www.acibadem.edu.tr/universite/uygulama-ve-arastirma-merkezleri/rare">Merkezin web sitesi</a></div><div class="sponsor"><p class="org-type">Yazılım sponsoru</p><img src="assets/gennext-logo.svg" width="148" height="40" alt="Gennext"></div></div></footer>
 </body></html>

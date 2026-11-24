@@ -64,3 +64,89 @@
     }
   });
 })();
+
+(() => {
+  const form = document.getElementById('billing-form');
+  const fieldsets = Array.from(form.querySelectorAll('.billing-fields'));
+  const status = document.getElementById('billing-status');
+  const retry = document.getElementById('billing-retry');
+  const manualCopy = document.getElementById('manual-copy');
+  const draft = document.getElementById('billing-text');
+  const mail = document.getElementById('billing-mail');
+  const submit = form.querySelector('[type="submit"]');
+  let revision = 0;
+
+  function resetDraft() {
+    revision++;
+    status.textContent = '';
+    draft.value = '';
+    retry.hidden = true;
+    manualCopy.hidden = true;
+  }
+
+  function showPaymentFields() {
+    const type = form.elements.paymentType.value;
+    for (const group of fieldsets) {
+      const active = group.dataset.payment === type;
+      group.hidden = !active;
+      group.disabled = !active;
+    }
+  }
+
+  form.addEventListener('input', event => {
+    resetDraft();
+    if (event.target.matches('.billing-fields input, .billing-fields textarea')) {
+      event.target.setCustomValidity('');
+    }
+  });
+  form.addEventListener('change', event => {
+    if (event.target.name === 'paymentType') {
+      resetDraft();
+      showPaymentFields();
+    }
+  });
+  window.addEventListener('pageshow', showPaymentFields);
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const group = fieldsets.find(section => !section.disabled);
+    const entries = Array.from(group.querySelectorAll('input, textarea'));
+    for (const input of entries) {
+      input.setCustomValidity(input.value.trim() ? '' : 'Lütfen bu alanı doldurun.');
+    }
+    if (!form.reportValidity()) return;
+    const version = revision;
+    const heading = form.elements.paymentType.value === 'corporate' ? 'Kurumsal ödeme' : 'Bireysel ödeme';
+    const lines = entries.map(input => input.labels[0].textContent.trim() + ': ' + input.value.trim());
+    const text = ['26-28 Mart 2027 ACURARE Varyant Analizi Kursu', heading, '', ...lines].join('\n');
+    submit.disabled = true;
+    let copied = false;
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {
+      // The manual copy field also works offline and when clipboard access is denied.
+    } finally {
+      submit.disabled = false;
+    }
+    if (revision !== version) return;
+
+    retry.hidden = false;
+    manualCopy.hidden = copied;
+    if (copied) {
+      status.textContent = 'Bilgiler kopyalandı. E-postaya yapıştırıp ACURARE’ye gönderin. E-posta uygulamanız açılmazsa aşağıdaki bağlantıyı kullanın.';
+      mail.click();
+    } else {
+      status.textContent = 'Aşağıdaki metni kopyalayın, kayıt e-postasını açıp metni yapıştırın ve ACURARE’ye gönderin.';
+      draft.value = text;
+      draft.focus();
+      draft.select();
+    }
+  });
+
+  showPaymentFields();
+  document.getElementById('billing-basic').hidden = true;
+  form.hidden = false;
+})();
