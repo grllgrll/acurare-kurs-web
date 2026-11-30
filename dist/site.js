@@ -1,5 +1,6 @@
 (() => {
   const tabList = document.querySelector('.day-tabs');
+  if (!tabList) return;
   const tabs = Array.from(tabList.querySelectorAll('.day-tab'));
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
   tabList.setAttribute('role', 'tablist');
@@ -43,9 +44,12 @@
     if (index >= 0) selectDay(index);
   });
 
+})();
+
+(() => {
   const nav = document.getElementById('navigation');
   const toggle = document.querySelector('.menu-button');
-  const small = matchMedia('(max-width: 700px)');
+  const small = matchMedia('(max-width: 900px)');
   document.documentElement.classList.add('nav-ready');
   function setMenu(open) {
     nav.classList.toggle('menu-open', open);
@@ -67,6 +71,7 @@
 
 (() => {
   const form = document.getElementById('billing-form');
+  if (!form) return;
   const fieldsets = Array.from(form.querySelectorAll('.billing-fields'));
   const status = document.getElementById('billing-status');
   const retry = document.getElementById('billing-retry');

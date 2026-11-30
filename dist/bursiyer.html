@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bursiyer başvurusu | ACURARE Varyant Analizi Kursu</title><meta name="theme-color" content="#172348">
+<link rel="icon" href="assets/acurare-logo.png"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><script defer src="bursiyer.js"></script></head><body><a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top" id="ust"><div class="shell header-inner">
+<a href="https://www.acibadem.edu.tr/universite/uygulama-ve-arastirma-merkezleri/rare" class="brand" aria-label="ACURARE kurumsal sayfası"><img src="assets/acurare-logo.png" width="681" height="241" alt="Acıbadem Üniversitesi Nadir Hastalıklar ve Yetim İlaçlar Uygulama ve Araştırma Merkezi (ACURARE)"></a>
+<nav id="navigation" aria-label="Ana menü"><a href="index.html#hakkinda">Kurs hakkında</a><a href="index.html#program">Program</a><a href="index.html#egitmenler">Eğitmenler</a><a href="sss.html" aria-label="Sıkça sorulan sorular">SSS</a><a aria-current="page" href="bursiyer.html">Bursiyer başvurusu</a><a href="iletisim.html">İletişim</a><a class="nav-cta" href="index.html#kayit">Kayıt bilgileri</a></nav>
+<button type="button" class="menu-button" hidden aria-expanded="false" aria-controls="navigation" aria-label="Menüyü aç"><span class="open-icon"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="close-icon"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></span></button>
+</div></header>
+<main id="icerik"><div class="sub-hero"><div class="shell"><p><a href="index.html">Yapay Zeka Çağında Germline Varyant Analizi</a> · 26-28 Mart 2027</p><h1>Bursiyer başvurusu</h1></div></div><div class="shell sub-layout"><aside class="sub-side"><h2>Kimler başvurabilir?</h2>
+<p>Başvuru tarihinde aşağıdaki iki koşulu birlikte karşılamanız gerekir.</p>
+<ul><li>Tıp, Moleküler Biyoloji veya Biyoloji bölümlerinden birinden mezun olmak.</li>
+<li>Uzmanlık veya lisansüstü eğitime devam ediyor olmak. Her iki eğitimi birlikte sürdürenler de başvurabilir.</li></ul>
+<a class="side-link" href="sss.html">Sıkça sorulan sorular</a></aside>
+<section class="form-box" aria-labelledby="form-title"><h2 id="form-title">Bursiyer başvuru formu</h2>
+<p class="intro">Bilgilerinizi girin ve iki belgeyi ayrı ayrı yükleyin. Tüm alanlar zorunludur.</p>
+<form class="app-form" id="scholarship" action="/api/bursiyer" method="post" enctype="multipart/form-data">
+<div class="form-grid">
+<div><label for="sch-name">Ad soyad</label><input id="sch-name" name="full_name" required maxlength="160" autocomplete="name"></div>
+<div><label for="sch-email">E-posta adresi</label><input id="sch-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+<div><label for="sch-degree">Mezun olduğunuz bölüm</label><select name="degree" id="sch-degree" required><option value="">Bölüm seçin</option><option value="tip">Tıp</option><option value="molekuler_biyoloji">Moleküler Biyoloji</option><option value="biyoloji">Biyoloji</option></select></div>
+<div><label for="sch-study">Devam eden eğitiminiz</label><select name="training" id="sch-study" required><option value="">Eğitim türünü seçin</option><option value="uzmanlik">Uzmanlık eğitimi</option><option value="lisansustu">Lisansüstü eğitim</option><option value="ikisi">Uzmanlık ve lisansüstü eğitim</option></select></div>
+</div>
+<fieldset><legend>Başvuru belgeleri</legend><p class="file-help" id="formats">PDF veya DOCX yükleyebilirsiniz. Her dosya en fazla 10 MB olabilir.</p>
+<div class="upload-field"><label for="sch-cv">Özgeçmiş (CV)</label><input id="sch-cv" type="file" name="cv" required accept=".pdf,.docx" aria-describedby="formats"></div>
+<div class="upload-field"><label for="sch-letter">Motivasyon mektubu</label><input id="sch-letter" type="file" name="letter" required accept=".pdf,.docx" aria-describedby="formats"></div>
+</fieldset>
+<button class="btn btn-primary" type="submit">Bursiyer başvurusunu gönder</button></form>
+<p class="app-status" id="app-status" tabindex="-1" role="status" aria-live="polite"></p>
+</section></div></main><footer><div class="shell footer-inner"><div><p class="org-type">Düzenleyen</p><p class="org-name">ACURARE</p><p class="org-full">Acıbadem Mehmet Ali Aydınlar Üniversitesi<br>Nadir Hastalıklar ve Yetim İlaçlar Uygulama ve Araştırma Merkezi</p><a class="footer-link" href="https://www.acibadem.edu.tr/universite/uygulama-ve-arastirma-merkezleri/rare">Merkezin web sitesi</a></div><div class="sponsor"><p class="org-type">Yazılım sponsoru</p><a href="https://gennext.bio/" aria-label="Gennext web sitesi"><img src="assets/gennext-logo.svg" width="148" height="40" alt="Gennext"></a></div></div></footer>
+</body></html>
