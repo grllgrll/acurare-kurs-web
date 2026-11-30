@@ -3,6 +3,54 @@
   const status = document.getElementById('app-status');
   const button = form.querySelector('button[type="submit"]');
   const uploads = Array.from(form.querySelectorAll('input[type="file"]'));
+  // server.py only answers on this computer. Everywhere else the application is sent by e-mail.
+  const mode = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? 'upload' : 'email';
+
+  for (const part of document.querySelectorAll('[data-mode]')) {
+    part.hidden = part.dataset.mode !== mode;
+    if (part.matches('fieldset')) part.disabled = part.hidden;
+  }
+
+  if (mode === 'email') {
+    const fallback = document.getElementById('app-mail-fallback');
+    const draft = document.getElementById('app-text');
+    const mail = document.getElementById('app-mail');
+    const name = form.elements.full_name;
+    const picked = select => select.selectedOptions[0].textContent.trim();
+    button.textContent = button.dataset.emailLabel;
+
+    form.addEventListener('input', () => {
+      name.setCustomValidity('');
+      status.textContent = '';
+      fallback.hidden = true;
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      name.setCustomValidity(name.value.trim() ? '' : 'Lütfen bu alanı doldurun.');
+      if (!form.reportValidity()) return;
+      const subject = 'ACURARE Varyant Analizi Kursu - Bursiyer başvurusu';
+      const text = [
+        '26-28 Mart 2027 ACURARE Varyant Analizi Kursu',
+        'Bursiyer başvurusu',
+        '',
+        'Ad soyad: ' + name.value.trim(),
+        'E-posta: ' + form.elements.email.value.trim(),
+        'Mezuniyet: ' + picked(form.elements.degree),
+        'Devam eden eğitim: ' + picked(form.elements.training),
+        '',
+        'Ekler: özgeçmiş (CV) ve motivasyon mektubu',
+      ].join('\n');
+      draft.value = text;
+      mail.href = 'mailto:acurare@acibadem.edu.tr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      fallback.hidden = false;
+      status.classList.remove('error');
+      status.textContent = 'E-posta taslağınız açılıyor. Özgeçmişinizi ve motivasyon mektubunuzu ekleyip gönderin; başvurunuz e-postayı gönderdiğinizde tamamlanır. E-posta uygulamanız açılmazsa aşağıdaki bilgileri kopyalayıp belgelerinizle birlikte acurare@acibadem.edu.tr adresine gönderin.';
+      mail.click();
+      status.focus();
+    });
+    return;
+  }
 
   function checkFile(input) {
     const file = input.files[0];

@@ -267,6 +267,11 @@ nav a[aria-current=page] {text-decoration:underline;text-decoration-color:var(--
 .app-status:not(:empty) {margin:.9rem 0 0;color:var(--navy);font-weight:bold}
 .app-status.error {color:#943426}
 .app-status:focus {outline:0}
+.app-fallback {margin-top:1rem}
+.app-fallback label {display:block;color:var(--navy);font-weight:bold;margin-bottom:.3rem}
+.app-fallback textarea {display:block;width:100%;font:inherit;background:white;color:var(--ink);border:1px solid #8b99b2;border-radius:4px;padding:.6rem;resize:vertical}
+.form-box noscript p {color:var(--muted);font-size:.94rem;margin-top:1rem}
+.form-box noscript a {color:var(--blue);text-underline-offset:3px}
 .receipt {color:var(--headline);margin:.8rem 0}
 @media(min-width:701px) and (max-width:900px) {
  .header-inner {flex-wrap:wrap;gap:0}

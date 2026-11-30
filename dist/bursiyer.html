@@ -13,7 +13,8 @@
 <li>Uzmanlık veya lisansüstü eğitime devam ediyor olmak. Her iki eğitimi birlikte sürdürenler de başvurabilir.</li></ul>
 <a class="side-link" href="sss.html">Sıkça sorulan sorular</a></aside>
 <section class="form-box" aria-labelledby="form-title"><h2 id="form-title">Bursiyer başvuru formu</h2>
-<p class="intro">Bilgilerinizi girin ve iki belgeyi ayrı ayrı yükleyin. Tüm alanlar zorunludur.</p>
+<p class="intro" data-mode="upload">Bilgilerinizi girin ve iki belgeyi ayrı ayrı yükleyin. Tüm alanlar zorunludur.</p>
+<p class="intro" data-mode="email" hidden>Bilgilerinizi girin. Açılan e-postaya özgeçmişinizi ve motivasyon mektubunuzu ekleyip ACURARE’ye gönderin. Tüm alanlar zorunludur.</p>
 <form class="app-form" id="scholarship" action="/api/bursiyer" method="post" enctype="multipart/form-data">
 <div class="form-grid">
 <div><label for="sch-name">Ad soyad</label><input id="sch-name" name="full_name" required maxlength="160" autocomplete="name"></div>
@@ -21,11 +22,15 @@
 <div><label for="sch-degree">Mezun olduğunuz bölüm</label><select name="degree" id="sch-degree" required><option value="">Bölüm seçin</option><option value="tip">Tıp</option><option value="molekuler_biyoloji">Moleküler Biyoloji</option><option value="biyoloji">Biyoloji</option></select></div>
 <div><label for="sch-study">Devam eden eğitiminiz</label><select name="training" id="sch-study" required><option value="">Eğitim türünü seçin</option><option value="uzmanlik">Uzmanlık eğitimi</option><option value="lisansustu">Lisansüstü eğitim</option><option value="ikisi">Uzmanlık ve lisansüstü eğitim</option></select></div>
 </div>
-<fieldset><legend>Başvuru belgeleri</legend><p class="file-help" id="formats">PDF veya DOCX yükleyebilirsiniz. Her dosya en fazla 10 MB olabilir.</p>
+<fieldset data-mode="upload"><legend>Başvuru belgeleri</legend><p class="file-help" id="formats">PDF veya DOCX yükleyebilirsiniz. Her dosya en fazla 10 MB olabilir.</p>
 <div class="upload-field"><label for="sch-cv">Özgeçmiş (CV)</label><input id="sch-cv" type="file" name="cv" required accept=".pdf,.docx" aria-describedby="formats"></div>
 <div class="upload-field"><label for="sch-letter">Motivasyon mektubu</label><input id="sch-letter" type="file" name="letter" required accept=".pdf,.docx" aria-describedby="formats"></div>
 </fieldset>
-<button class="btn btn-primary" type="submit">Bursiyer başvurusunu gönder</button></form>
+<fieldset data-mode="email" hidden disabled><legend>Başvuru belgeleri</legend><p class="file-help">Özgeçmişinizi (CV) ve motivasyon mektubunuzu e-postanıza iki ayrı dosya olarak ekleyin. Her belge PDF veya DOCX biçiminde ve en fazla 10 MB boyutunda olmalıdır.</p></fieldset>
+<button class="btn btn-primary" type="submit" data-email-label="Başvuru e-postasını aç">Bursiyer başvurusunu gönder</button></form>
 <p class="app-status" id="app-status" tabindex="-1" role="status" aria-live="polite"></p>
+<div class="app-fallback" id="app-mail-fallback" hidden><label for="app-text">Başvuru bilgileriniz</label><textarea id="app-text" readonly rows="10"></textarea>
+<a class="side-link" id="app-mail" href="mailto:acurare@acibadem.edu.tr">Başvuru e-postasını aç</a></div>
+<noscript><p>Form gönderilemezse başvurunuzu, özgeçmişinizi ve motivasyon mektubunuzu ekleyerek <a href="mailto:acurare@acibadem.edu.tr">acurare@acibadem.edu.tr</a> adresine e-posta ile iletebilirsiniz.</p></noscript>
 </section></div></main><footer><div class="shell footer-inner"><div><p class="org-type">Düzenleyen</p><p class="org-name">ACURARE</p><p class="org-full">Acıbadem Mehmet Ali Aydınlar Üniversitesi<br>Nadir Hastalıklar ve Yetim İlaçlar Uygulama ve Araştırma Merkezi</p><a class="footer-link" href="https://www.acibadem.edu.tr/universite/uygulama-ve-arastirma-merkezleri/rare">Merkezin web sitesi</a></div><div class="sponsor"><p class="org-type">Yazılım sponsoru</p><a href="https://gennext.bio/" aria-label="Gennext web sitesi"><img src="assets/gennext-logo.svg" width="148" height="40" alt="Gennext"></a></div></div></footer>
 </body></html>
