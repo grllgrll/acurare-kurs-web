@@ -273,14 +273,14 @@ nav a[aria-current=page] {text-decoration:underline;text-decoration-color:var(--
 .form-box noscript p {color:var(--muted);font-size:.94rem;margin-top:1rem}
 .form-box noscript a {color:var(--blue);text-underline-offset:3px}
 .receipt {color:var(--headline);margin:.8rem 0}
-@media(min-width:701px) and (max-width:900px) {
+@media(min-width:701px) and (max-width:1100px) {
  .header-inner {flex-wrap:wrap;gap:0}
  .menu-button:not([hidden]) {display:flex}
  .nav-ready nav {display:none}
  .nav-ready nav.menu-open {display:flex;position:absolute;inset:100% 0 auto;background:white;flex-direction:column;align-items:stretch;padding:.5rem 5% 1rem;gap:.1rem;border-top:1px solid var(--border);box-shadow:0 8px 16px #17234819}
  .nav-ready nav.menu-open a {padding:.75rem}
 }
-@media(min-width:901px) and (max-width:1200px) {
+@media(min-width:1101px) and (max-width:1390px) {
  .header-inner.shell {width:94%;gap:1rem}
  .header-inner nav {gap:clamp(.6rem,1.3vw,1rem)}
  .header-inner nav a {font-size:.92rem;white-space:nowrap}
@@ -311,4 +311,15 @@ nav a[aria-current=page] {text-decoration:underline;text-decoration-color:var(--
 @media(max-width:380px) {
  .course-contact dl {grid-template-columns:1fr;gap:0}
  .course-contact dd + dt {margin-top:.65rem}
+}
+
+.course-eligibility {border-top:1px solid var(--border);margin-top:1.65rem;padding-top:1.4rem}
+.course-eligibility h3 {color:var(--headline);font-size:1.35rem}
+.course-eligibility ul {color:var(--muted);padding-left:1.2rem;margin:.7rem 0}
+.course-eligibility li+li {margin-top:.45rem}
+.course-eligibility a,.sub-side p a {color:var(--blue);text-underline-offset:3px}
+.app-form select {max-width:100%}
+@media(min-width:1391px) {
+ nav {gap:1.5rem}
+ nav a {white-space:nowrap}
 }

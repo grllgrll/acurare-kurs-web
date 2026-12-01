@@ -11,9 +11,10 @@ Acıbadem Mehmet Ali Aydınlar Üniversitesi Nadir Hastalıklar ve Yetim İlaçl
 | `dist/index.html` | Ana sayfa: kurs tanıtımı, günlük program, kurs ekibi, kayıt ve fatura bilgileri |
 | `dist/sss.html` | Sıkça sorulan sorular |
 | `dist/bursiyer.html` | Bursiyer başvuru formu |
+| `dist/ulasim-konaklama.html` | Kampüse ulaşım, çevredeki oteller ve gezilecek yerler |
 | `dist/iletisim.html` | İletişim ve kampüs adresi |
-| `dist/style.css`, `dist/site.js`, `dist/bursiyer.js` | Stil ve etkileşimler (harici bağımlılık yok) |
-| `dist/assets/` | Logolar, görseller ve indirilebilir kurs programı (PDF) |
+| `dist/style.css`, `dist/ulasim.css`, `dist/site.js`, `dist/bursiyer.js` | Stil ve etkileşimler (harici bağımlılık yok) |
+| `dist/assets/` | Logolar, görseller, harita ve indirilebilir kurs programı (PDF) |
 | `server.py` | Siteyi yerelde sunan ve bursiyer başvurularını kaydeden Flask sunucusu |
 | `.github/workflows/pages.yml` | `dist/` klasörünü GitHub Pages'e yayınlayan iş akışı |
 

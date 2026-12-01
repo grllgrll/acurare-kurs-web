@@ -36,7 +36,7 @@
         '',
         'Ad soyad: ' + name.value.trim(),
         'E-posta: ' + form.elements.email.value.trim(),
-        'Mezuniyet: ' + picked(form.elements.degree),
+        'Devam eden eğitimin alanı: ' + picked(form.elements.study_field),
         'Devam eden eğitim: ' + picked(form.elements.training),
         '',
         'Ekler: özgeçmiş (CV) ve motivasyon mektubu',

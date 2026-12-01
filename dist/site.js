@@ -49,7 +49,7 @@
 (() => {
   const nav = document.getElementById('navigation');
   const toggle = document.querySelector('.menu-button');
-  const small = matchMedia('(max-width: 900px)');
+  const small = matchMedia('(max-width: 1100px)');
   document.documentElement.classList.add('nav-ready');
   function setMenu(open) {
     nav.classList.toggle('menu-open', open);

@@ -17,9 +17,26 @@ from werkzeug.exceptions import RequestEntityTooLarge
 ROOT = Path(__file__).resolve().parent
 STORAGE = ROOT / "basvurular"
 FILE_LIMIT = 10 * 1024 * 1024
-DEGREES = {"tip": "Tıp", "molekuler_biyoloji": "Moleküler Biyoloji", "biyoloji": "Biyoloji"}
-TRAINING = {"uzmanlik": "Uzmanlık eğitimi", "lisansustu": "Lisansüstü eğitim",
-            "ikisi": "Uzmanlık ve lisansüstü eğitim"}
+STUDY_FIELDS = {
+    "tip": "Tıp",
+    "dis_hekimligi": "Diş Hekimliği",
+    "eczacilik": "Eczacılık",
+    "biyoloji": "Biyoloji",
+    "tibbi_biyoloji": "Tıbbi Biyoloji",
+    "molekuler_biyoloji_ve_genetik": "Moleküler Biyoloji ve Genetik",
+    "biyoteknoloji": "Biyoteknoloji",
+    "genetik_ve_biyomuhendislik": "Genetik ve Biyomühendislik",
+    "biyomedikal_muhendisligi": "Biyomedikal Mühendisliği",
+    "tip_muhendisligi": "Tıp Mühendisliği",
+    "bilgisayar_muhendisligi": "Bilgisayar Mühendisliği",
+    "elektrik_elektronik_muhendisligi": "Elektrik-Elektronik Mühendisliği",
+    "matematik_muhendisligi": "Matematik Mühendisliği",
+}
+TRAINING = {
+    "yuksek_lisans": "Yüksek lisans",
+    "doktora": "Doktora",
+    "uzmanlik": "Tıpta uzmanlık",
+}
 DOCUMENTS = {"cv": ("Özgeçmiş", "cv"), "letter": ("Motivasyon mektubu", "motivasyon-mektubu")}
 
 
@@ -131,13 +148,13 @@ def apply():
     try:
         name = form_value("full_name", 160)
         email = form_value("email", 254)
-        degree = form_value("degree", 40)
+        study_field = form_value("study_field", 40)
         training = form_value("training", 40)
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
             raise ValueError("Geçerli bir e-posta adresi girin.")
-        if degree not in DEGREES or training not in TRAINING:
-            raise ValueError("Mezun olduğunuz bölümü ve devam eden eğitiminizi seçin.")
-        fields = {"ad_soyad": name, "eposta": email, "mezuniyet": DEGREES[degree],
+        if study_field not in STUDY_FIELDS or training not in TRAINING:
+            raise ValueError("Devam eden eğitiminizin alanını ve düzeyini seçin.")
+        fields = {"ad_soyad": name, "eposta": email, "egitim_alani": STUDY_FIELDS[study_field],
                   "devam_eden_egitim": TRAINING[training]}
         documents = {key: read_document(key, label) for key, (label, _) in DOCUMENTS.items()}
         reference = store_application(fields, documents)
